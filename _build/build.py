@@ -91,7 +91,7 @@ def chooser():
 <style>
   .chooser{{min-height:100vh;display:flex;flex-direction:column}}
   .chooser main{{flex:1;display:grid;place-items:center;padding:40px 20px;position:relative;overflow:hidden;background:
-    radial-gradient(ellipse 50% 50% at 80% 20%,rgba(16,185,129,.22),transparent 70%),
+    radial-gradient(ellipse 50% 50% at 80% 20%,rgba(255,212,0,.22),transparent 70%),
     radial-gradient(ellipse 40% 40% at 15% 85%,rgba(251,191,36,.1),transparent 70%)}}
   .box{{position:relative;z-index:2;text-align:center;max-width:900px}}
   .box .logo{{justify-content:center;font-size:34px;margin-bottom:22px}}.box .logo img{{width:58px;height:58px}}
@@ -101,7 +101,7 @@ def chooser():
   .cc-card{{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px 12px;display:flex;flex-direction:column;align-items:center;gap:12px;transition:.2s}}
   .cc-card img{{width:84px;height:56px;object-fit:cover;border-radius:8px;box-shadow:0 6px 16px rgba(0,0,0,.4)}}
   .cc-card b{{font-family:'Cairo';font-size:19px}}
-  .cc-card:hover,.cc-card.last{{border-color:var(--p2);transform:translateY(-4px);box-shadow:0 10px 30px rgba(16,185,129,.25)}}
+  .cc-card:hover,.cc-card.last{{border-color:var(--p2);transform:translateY(-4px);box-shadow:0 10px 30px rgba(255,212,0,.25)}}
   .cc-card.last::after{{content:"آخر اختيار";font-size:11px;color:var(--p1)}}
   @media (max-width:760px){{.cc-grid{{grid-template-columns:repeat(2,1fr)}}}}
 </style>
@@ -339,7 +339,7 @@ def apply_page(cc):
   .steps{{list-style:none;margin:34px 0;display:flex;flex-direction:column;gap:20px}}
   .steps li{{display:flex;align-items:center;gap:14px;color:var(--muted);font-weight:600}}
   .steps .n{{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;font-weight:800;font-family:'Cairo'}}
-  .steps li.on{{color:var(--p1)}}.steps li.on .n{{background:linear-gradient(180deg,var(--p1),var(--p2));color:#03251a;border-color:var(--p2)}}
+  .steps li.on{{color:var(--p1)}}.steps li.on .n{{background:linear-gradient(180deg,var(--p1),var(--p2));color:#2a1d05;border-color:var(--p2)}}
   .steps li.done .n{{background:var(--p3);color:#fff;border-color:var(--p3)}}
   .qcard{{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:36px;box-shadow:0 20px 50px rgba(0,0,0,.5)}}
   .qcard .top{{color:var(--muted);font-size:13px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:24px;display:flex;justify-content:space-between;align-items:center}}
@@ -352,10 +352,10 @@ def apply_page(cc):
   .opt:hover{{border-color:var(--p2)}}
   .opt input{{appearance:none;width:20px;height:20px;border-radius:50%;border:2px solid #475569;display:grid;place-items:center;flex-shrink:0;cursor:pointer}}
   .opt input:checked{{border-color:var(--p2)}}.opt input:checked::after{{content:"";width:10px;height:10px;border-radius:50%;background:var(--p2)}}
-  .opt:has(input:checked){{border-color:var(--p2);background:rgba(16,185,129,.1)}}
+  .opt:has(input:checked){{border-color:var(--p2);background:rgba(255,212,0,.1)}}
   .actions{{display:flex;gap:12px;margin-top:20px}}.actions .btn{{flex:1}}.actions .btn.ghost{{flex:0 0 auto}}
   .done-box{{text-align:center;padding:10px 0}}
-  .check{{width:70px;height:70px;border-radius:50%;background:linear-gradient(180deg,var(--p1),var(--p2));display:grid;place-items:center;font-size:34px;margin:0 auto 14px;color:#03251a}}
+  .check{{width:70px;height:70px;border-radius:50%;background:linear-gradient(180deg,var(--p1),var(--p2));display:grid;place-items:center;font-size:34px;margin:0 auto 14px;color:#2a1d05}}
   .contact-btns{{display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap}}
   .contact-btns a{{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:12px;font-weight:800;color:#fff;font-family:'Cairo'}}
   .contact-btns svg{{width:20px;height:20px;fill:#fff}}
