@@ -8,6 +8,47 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/style.css">
+<style>
+/* ===== try-it phone ===== */
+.sim{transition:transform .5s ease;cursor:pointer}
+.sim.live{transform:rotate(0) scale(1.04);cursor:auto}
+.sim-screen{position:relative;background:linear-gradient(180deg,#0d0e11,#1a1708)!important;color:#f3eee6;font-family:'Cairo',sans-serif;overflow:hidden}
+.sim-bar{display:flex;justify-content:space-between;font-size:10px;padding:10px 18px 0;direction:ltr;color:#ddd}
+.sim-view{display:none;position:absolute;inset:28px 0 22px;padding:10px 14px;flex-direction:column}
+.sim-view.show{display:flex;animation:simIn .3s ease}
+@keyframes simIn{from{opacity:0;transform:scale(.96)}}
+.sim-apps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px;margin-top:22px}
+.sim-app{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;color:#eee;font-family:inherit}
+.sim-app i{font-style:normal;font-size:22px;width:42px;height:42px;border-radius:12px;background:#22252c;display:grid;place-items:center}
+.sim-app small{font-size:8px}
+.sim-app.main img{width:42px;height:42px;border-radius:12px;background:#fff07a;object-fit:contain;padding:3px;box-shadow:0 0 0 0 rgba(255,212,0,.7);animation:simPulse 1.6s infinite}
+.sim-app.main{cursor:pointer}
+@keyframes simPulse{70%{box-shadow:0 0 0 10px rgba(255,212,0,0)}100%{box-shadow:0 0 0 0 rgba(255,212,0,0)}}
+.sim-hint{margin-top:auto;margin-bottom:10px;text-align:center;font-size:11px;background:rgba(255,212,0,.15);border:1px solid rgba(255,212,0,.4);color:#fff07a;border-radius:12px;padding:6px}
+.sim-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:6px}
+.sim-back{background:none;border:0;color:#fff07a;font-size:16px;cursor:pointer;width:20px}
+.sim-bal{background:linear-gradient(135deg,#fff07a,#ffd400);color:#2a1d05;border-radius:12px;padding:6px 10px;margin-bottom:8px}
+.sim-bal small{font-size:8px;display:block}.sim-bal b{font-size:15px}
+.sim-lbl{font-size:9px;color:#b8b0a4;margin:2px 0}
+.sim-in{width:100%;background:#16181d;border:1px solid rgba(255,212,0,.35);border-radius:10px;color:#fff;padding:7px 10px;font-size:13px;font-family:inherit;outline:none;margin-bottom:6px;text-align:center}
+.sim-in:focus{border-color:#ffd400}
+.sim-chips{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin-bottom:6px}
+.sim-chips button{background:#22252c;border:1px solid #333;color:#eee;border-radius:9px;padding:4px;font-family:inherit;font-size:11px;cursor:pointer}
+.sim-chips button.on{background:rgba(255,212,0,.18);border-color:#ffd400;color:#fff07a}
+.sim-err{color:#ff6b6b;font-size:9px;min-height:13px;text-align:center}
+.sim-go{margin-top:auto;width:100%;border:0;border-radius:11px;padding:9px;font-family:inherit;font-weight:800;font-size:14px;color:#2a1d05;cursor:pointer;
+  background:linear-gradient(90deg,#fff07a,#ffd400);box-shadow:0 4px 0 #d62828}
+.sim-go:active{transform:translateY(2px);box-shadow:0 2px 0 #d62828}
+.sim-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+.sim-center p{font-size:11px;color:#ddd;line-height:1.7}.sim-center h4{font-size:15px;color:#fff07a}
+.sim-spin{width:40px;height:40px;border-radius:50%;border:4px solid #333;border-top-color:#ffd400;animation:simRot .8s linear infinite}
+@keyframes simRot{to{transform:rotate(360deg)}}
+.sim-ok{width:56px;height:56px;border-radius:50%;background:linear-gradient(180deg,#fff07a,#ffd400);color:#2a1d05;display:grid;place-items:center;font-size:28px;font-weight:900;animation:simIn .4s}
+.sim-com{background:#e4f2dd;color:#3d6d2a;border-radius:20px;padding:2px 12px;font-size:11px;font-weight:700}
+.sim-center .sim-go{margin-top:8px}
+.sim-link{font-size:10px;color:#fff07a;text-decoration:underline}
+.sim-note{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:7px;color:#8b8274}
+</style>
 </head>
 <body data-country="ps">
 
@@ -35,7 +76,59 @@
     </div>
     <div class="visual">
       <div class="orbit o1"></div><div class="orbit o2"></div>
-      <div class="phone"><div class="screen" style="background-image:url(../assets/screen-ps.png)"></div></div>
+     <!-- ===== TRY-IT PHONE (demo only: nothing is sent anywhere) ===== -->
+      <div class="phone sim" id="sim">
+        <div class="screen sim-screen">
+          <div class="sim-bar"><span id="simClock">9:41</span><span>📶 🔋</span></div>
+
+          <!-- 1) phone home screen -->
+          <div class="sim-view show" data-v="home">
+            <div class="sim-apps">
+              <button class="sim-app main" id="simOpen"><img src="../assets/blink-logo.png" alt=""><small>Blink</small></button>
+              <div class="sim-app"><i>📷</i><small>الكاميرا</small></div>
+              <div class="sim-app"><i>💬</i><small>الرسائل</small></div>
+              <div class="sim-app"><i>🗓️</i><small>التقويم</small></div>
+              <div class="sim-app"><i>🧮</i><small>الحاسبة</small></div>
+              <div class="sim-app"><i>🎵</i><small>الموسيقى</small></div>
+              <div class="sim-app"><i>🗺️</i><small>الخرائط</small></div>
+              <div class="sim-app"><i>⚙️</i><small>الإعدادات</small></div>
+            </div>
+            <div class="sim-hint">👆 اضغط على تطبيق Blink للتجربة</div>
+          </div>
+
+          <!-- 2) top-up form -->
+          <div class="sim-view" data-v="form">
+            <div class="sim-head"><button class="sim-back" data-go="home">→</button><b>شحن رصيد</b><span></span></div>
+            <div class="sim-bal"><small>رصيد حسابك (تجريبي)</small><b><span id="simBal">1,000</span> ₪</b></div>
+            <label class="sim-lbl">رقم هاتف الزبون</label>
+            <input class="sim-in" id="simPhone" inputmode="numeric" maxlength="10" placeholder="05XXXXXXXX" dir="ltr">
+            <label class="sim-lbl">المبلغ</label>
+            <div class="sim-chips">
+              <button data-a="10">10</button><button data-a="20">20</button>
+              <button data-a="50">50</button><button data-a="100">100</button>
+            </div>
+            <input class="sim-in" id="simAmt" inputmode="numeric" placeholder="أو اكتب المبلغ" dir="ltr">
+            <div class="sim-err" id="simErr"></div>
+            <button class="sim-go" id="simSend">تحويل</button>
+          </div>
+
+          <!-- 3) sending -->
+          <div class="sim-view" data-v="wait"><div class="sim-center"><div class="sim-spin"></div><p>جارٍ التحويل…</p></div></div>
+
+          <!-- 4) done -->
+          <div class="sim-view" data-v="done">
+            <div class="sim-center">
+              <div class="sim-ok">✓</div>
+              <h4>تم التحويل بنجاح</h4>
+              <p><b id="simDoneAmt"></b> ₪<br>إلى <span id="simDoneTo" dir="ltr"></span></p>
+              <div class="sim-com">عمولتك +<span id="simCom"></span> ₪</div>
+              <button class="sim-go" data-go="form">عملية جديدة</button>
+              <a class="sim-link" href="apply.html">أعجبتك؟ كن وكيلًا ←</a>
+            </div>
+          </div>
+          <div class="sim-note">تجربة فقط — لا يتم تحويل أي رصيد حقيقي</div>
+        </div>
+      </div>
       <div class="tagline">TAP. TOP UP. EARN.</div>
     </div>
   </div>
@@ -193,5 +286,34 @@
 <a class="float-tg" data-tg aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M9.8 15.6l-.4 5.3c.6 0 .8-.2 1.1-.5l2.6-2.5 5.4 4c1 .6 1.7.3 2-.9l3.6-16.9c.3-1.5-.6-2.1-1.6-1.7L1.2 10.4c-1.4.6-1.4 1.4-.2 1.8l5.4 1.7L18.9 6c.6-.4 1.1-.2.7.2"/></svg></a>
 <script src="../assets/contacts.js"></script>
 <script src="../assets/main.js"></script>
+<script>
+/* ===== try-it phone: demo only, nothing is sent anywhere ===== */
+(function(){
+  const sim=document.getElementById('sim'); if(!sim) return;
+  const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US');
+  let bal=1000, amt=0;
+  function go(v){ sim.querySelectorAll('.sim-view').forEach(x=>x.classList.toggle('show',x.dataset.v===v)); }
+  const t=new Date(); $('simClock').textContent=t.getHours()+':'+String(t.getMinutes()).padStart(2,'0');
+  sim.addEventListener('click',()=>sim.classList.add('live'));
+  $('simOpen').onclick=()=>{ sim.classList.add('live'); go('form'); setTimeout(()=>$('simPhone').focus(),300); };
+  sim.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ $('simErr').textContent=''; go(b.dataset.go); });
+  $('simPhone').oninput=e=>{$('simErr').textContent='';e.target.value=e.target.value.replace(/\D/g,'').slice(0,10);};
+  $('simAmt').oninput=e=>{ e.target.value=e.target.value.replace(/\D/g,''); amt=+e.target.value||0;
+    sim.querySelectorAll('.sim-chips button').forEach(c=>c.classList.toggle('on',+c.dataset.a===amt)); };
+  sim.querySelectorAll('.sim-chips button').forEach(c=>c.onclick=()=>{ amt=+c.dataset.a; $('simAmt').value=amt;
+    sim.querySelectorAll('.sim-chips button').forEach(x=>x.classList.toggle('on',x===c)); });
+  $('simSend').onclick=()=>{
+    const ph=$('simPhone').value, err=$('simErr');
+    if(!/^05\d{8}$/.test(ph)) return err.textContent='اكتب رقمًا فلسطينيًا من 10 أرقام يبدأ بـ 05';
+    if(amt<5) return err.textContent='أقل مبلغ للشحن 5 ₪';
+    if(amt>bal) return err.textContent='المبلغ أكبر من رصيد حسابك';
+    err.textContent=''; go('wait');
+    setTimeout(()=>{ const com=Math.round(amt*3)/100; bal=bal-amt+com; $('simBal').textContent=fmt(bal);
+      $('simDoneAmt').textContent=fmt(amt); $('simDoneTo').textContent=ph; $('simCom').textContent=fmt(com);
+      $('simPhone').value=''; $('simAmt').value=''; amt=0; sim.querySelectorAll('.sim-chips button').forEach(x=>x.classList.remove('on'));
+      go('done'); },1400);
+  };
+})();
+</script>
 </body>
 </html>
