@@ -71,7 +71,7 @@ def head(title, up=""):
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{title}</title>
-<link rel="icon" type="image/svg+xml" href="{up}assets/logo.svg">
+<link rel="icon" type="image/png" href="{up}assets/blink-logo.png">
 {FONTS}
 <link rel="stylesheet" href="{up}assets/style.css">
 </head>"""
@@ -108,7 +108,7 @@ def chooser():
 <main>
   <div class="coins" aria-hidden="true"></div>
   <div class="box">
-    <div class="logo"><img src="assets/logo.svg" alt="">Tap<span>top</span></div>
+    <div class="logo"><img src="assets/blink-logo.png" alt="">Tap<span>top</span></div>
     <h1>اختر بلدك</h1>
     <p>كن وكيل شحن رصيد مع Taptop — اختر بلدك لمشاهدة التفاصيل الخاصة به.</p>
     <div class="cc-grid">
@@ -149,7 +149,7 @@ def landing(cc):
 
 <nav>
   <div class="wrap">
-    <a href="./" class="logo"><img src="../assets/logo.svg" alt="">Tap<span>top</span></a>
+    <a href="./" class="logo"><img src="../assets/blink-logo.png" alt="">Tap<span>top</span></a>
     <div class="links"><a href="#about">عن الفرصة</a><a href="#benefits">المزايا</a><a href="#income">العمولات</a><a href="#how">كيف تبدأ</a></div>
     <a href="../" class="country-pill" title="تغيير البلد"><img src="{FLAG.format(cc=cc)}" alt="">{n} ▾</a>
     <a href="apply.html" class="btn">أريد أن أصبح وكيلًا</a>
@@ -311,7 +311,7 @@ def landing(cc):
 
 <footer>
   <div class="wrap">
-    <div class="top"><a href="./" class="logo"><img src="../assets/logo.svg" alt="">Tap<span>top</span></a><a href="../" class="country-pill"><img src="{FLAG.format(cc=cc)}" alt="">تغيير البلد</a></div>
+    <div class="top"><a href="./" class="logo"><img src="../assets/blink-logo.png" alt="">Tap<span>top</span></a><a href="../" class="country-pill"><img src="{FLAG.format(cc=cc)}" alt="">تغيير البلد</a></div>
     <div class="cols">
       <div><h4>Taptop</h4><a href="#about">عن الفرصة</a><a href="#benefits">المزايا</a></div>
       <div><h4>كيف تبدأ</h4><a href="#income">جدول الدخل</a><a href="apply.html">التقديم</a></div>
@@ -363,7 +363,7 @@ def apply_page(cc):
   @media (max-width:900px){{.page{{grid-template-columns:1fr;gap:24px;padding:30px 18px}}.side h1{{font-size:32px}}.steps{{flex-direction:row}}.qcard{{padding:24px}}}}
 </style>
 <nav><div class="wrap">
-  <a href="./" class="logo"><img src="../assets/logo.svg" alt="">Tap<span>top</span></a>
+  <a href="./" class="logo"><img src="../assets/blink-logo.png" alt="">Tap<span>top</span></a>
   <a href="./" class="country-pill"><img src="{FLAG.format(cc=cc)}" alt="">→ العودة</a>
 </div></nav>
 
