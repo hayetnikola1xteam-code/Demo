@@ -1,4 +1,4 @@
-"""Builds the Taptop site: the country chooser (index.html) and, for each country,
+"""Builds the Blink site: the country chooser (index.html) and, for each country,
 <cc>/index.html (landing page) and <cc>/apply.html (questions -> Telegram/WhatsApp).
 
 Run from the repository root:  python3 _build/build.py
@@ -86,7 +86,7 @@ def chooser():
     cards = "\n".join(
         f'      <a class="cc-card" href="{cc}/" data-cc="{cc}"><img src="{FLAG.format(cc=cc)}" alt=""><b>{COUNTRIES[cc]["name"]}</b></a>'
         for cc in ORDER)
-    return head("Taptop — اختر بلدك") + f"""
+    return head("top — اختر بلدك") + f"""
 <body class="chooser">
 <style>
   .chooser{{min-height:100vh;display:flex;flex-direction:column}}
@@ -108,17 +108,17 @@ def chooser():
 <main>
   <div class="coins" aria-hidden="true"></div>
   <div class="box">
-    <div class="logo"><img src="assets/blink-logo.png" alt="">Tap<span>top</span></div>
+    <div class="logo"><img src="assets/blink-logo.png" alt=""><span>top</span></div>
     <h1>اختر بلدك</h1>
-    <p>كن وكيل شحن رصيد مع Taptop — اختر بلدك لمشاهدة التفاصيل الخاصة به.</p>
+    <p>كن وكيل شحن رصيد مع top — اختر بلدك لمشاهدة التفاصيل الخاصة به.</p>
     <div class="cc-grid">
 {cards}
     </div>
   </div>
 </main>
-<footer><div class="wrap fineprint">Taptop — مشروع توضيحي. الأرقام والأسماء أمثلة.</div></footer>
+<footer><div class="wrap fineprint">top — مشروع توضيحي. الأرقام والأسماء أمثلة.</div></footer>
 <script>
-  try {{ const last = localStorage.getItem('taptop-country');
+  try {{ const last = localStorage.getItem('Blink-country');
         const el = last && document.querySelector('.cc-card[data-cc="' + last + '"]'); if (el) el.classList.add('last'); }} catch(e) {{}}
 </script>
 <script src="assets/main.js"></script>
@@ -142,14 +142,14 @@ def landing(cc):
               "الدعم ساعدني في البداية، وكل العمولات واضحة داخل التطبيق."]
     since = ["٦ أشهر", "سنة", "٣ أشهر", "٨ أشهر"]
     tcards = "\n".join(
-        f'      <div class="t-card reveal"><div class="who"><div class="avatar">{av}</div><div><h4>{nm}</h4><small>{city} · مع Taptop منذ {s}</small></div></div><p>{q}</p></div>'
+        f'      <div class="t-card reveal"><div class="who"><div class="avatar">{av}</div><div><h4>{nm}</h4><small>{city} · مع Blink منذ {s}</small></div></div><p>{q}</p></div>'
         for (nm, city), q, s, av in zip(people, quotes, since, ["👨🏻", "👩🏻", "🧔🏻", "👩🏽"]))
-    return head(f"Taptop {n} — كن وكيل شحن رصيد", "../") + f"""
+    return head(f"Blink {n} — كن وكيل شحن رصيد", "../") + f"""
 <body data-country="{cc}">
 
 <nav>
   <div class="wrap">
-    <a href="./" class="logo"><img src="../assets/blink-logo.png" alt="">Tap<span>top</span></a>
+    <a href="./" class="logo"><img src="../assets/blink-logo.png" alt="">Blink</span></a>
     <div class="links"><a href="#about">عن الفرصة</a><a href="#benefits">المزايا</a><a href="#income">العمولات</a><a href="#how">كيف تبدأ</a></div>
     <a href="../" class="country-pill" title="تغيير البلد"><img src="{FLAG.format(cc=cc)}" alt="">{n} ▾</a>
     <a href="apply.html" class="btn">أريد أن أصبح وكيلًا</a>
@@ -161,9 +161,9 @@ def landing(cc):
   <div class="coins" aria-hidden="true"></div>
   <div class="wrap">
     <div>
-      <div class="eyebrow">Taptop {n} • برنامج الوكلاء</div>
+      <div class="eyebrow">Blink {n} • برنامج الوكلاء</div>
       <h1>اشحن الرصيد<br><span class="grad">واربح من<br>كل عملية.</span></h1>
-      <p class="lead">كن وكيل Taptop في {n}: اشحن رصيد الهاتف وباقات الإنترنت لزبائنك من تطبيق واحد، واحصل على عمولة مع كل عملية شحن.</p>
+      <p class="lead">كن وكيل Blink في {n}: اشحن رصيد الهاتف وباقات الإنترنت لزبائنك من تطبيق واحد، واحصل على عمولة مع كل عملية شحن.</p>
       <div class="cta-box">
         <a href="apply.html" class="btn">أريد أن أصبح وكيلًا</a>
         <div class="cta-note"><span class="ico">📱</span><span>جميع الشبكات المحلية — تطبيق واحد<br>ابدأ من هاتفك اليوم</span></div>
@@ -172,7 +172,7 @@ def landing(cc):
     <div class="visual">
       <div class="orbit o1"></div><div class="orbit o2"></div>
       <div class="phone"><div class="screen" style="background-image:url(../assets/screen-{cc}.png)"></div></div>
-      <div class="tagline">TAP. TOP UP. EARN.</div>
+      <div class="tagline">Invest. Promote. EARN.</div>
     </div>
   </div>
 </header>
@@ -181,8 +181,8 @@ def landing(cc):
 <section id="about">
   <div class="wrap">
     <div class="about reveal">
-      <div class="eyebrow">من هو وكيل Taptop؟</div>
-      <h2 class="h2">أنت تشحن الرصيد لزبائنك<br>من خلال تطبيق Taptop</h2>
+      <div class="eyebrow">من هو وكيل Blink؟</div>
+      <h2 class="h2">أنت تشحن الرصيد لزبائنك<br>من خلال تطبيق Blink</h2>
       <p class="sub">يطلب الزبون شحن رصيد أو باقة إنترنت، تختار الشبكة والمبلغ في التطبيق، ويصل الرصيد فورًا. تحصل على عمولة من كل عملية، وتظهر جميع أرباحك داخل التطبيق.</p>
       <div class="stage">
         <div class="float-card fc1"><span class="pill">عمولتك +{c["sale1"][1]} {cur}</span><b>{c["sale1"][0]} {cur}</b><h4>شحن رصيد</h4><small>تمت بنجاح ✓</small></div>
@@ -201,7 +201,7 @@ def landing(cc):
       <p class="muted">ثلاثة أشياء فقط.</p>
     </div>
     <div class="grid3">
-      <div class="card reveal"><div class="num">01</div><div class="icon">📱</div><h3>هاتف ذكي</h3><p>لتشغيل تطبيق Taptop وتنفيذ عمليات الشحن لزبائنك.</p></div>
+      <div class="card reveal"><div class="num">01</div><div class="icon">📱</div><h3>هاتف ذكي</h3><p>لتشغيل تطبيق Blink وتنفيذ عمليات الشحن لزبائنك.</p></div>
       <div class="card reveal"><div class="num">02</div><div class="icon">💳</div><h3>رصيد بدء العمل</h3><p>مثال: {c["start"]} — يبقى في حسابك وتستخدمه لتنفيذ عمليات الشحن.</p></div>
       <div class="card reveal"><div class="num">03</div><div class="icon">⏰</div><h3>وقت والتزام</h3><p>ساعتان إلى أربع ساعات يوميًا لخدمة زبائنك.</p></div>
     </div>
@@ -211,7 +211,7 @@ def landing(cc):
 <!-- BENEFITS -->
 <section id="benefits" style="padding-top:20px">
   <div class="wrap">
-    <div class="eyebrow reveal">لماذا Taptop؟</div>
+    <div class="eyebrow reveal">لماذا Blink؟</div>
     <h2 class="h2 reveal" style="margin-bottom:40px">ما الذي ستحصل عليه</h2>
     <div class="grid3">
       <div class="card reveal"><div class="big-icon">💰</div><h3>عمولة على كل عملية</h3><p>عمولة على شحن الرصيد وباقات الإنترنت والبطاقات الرقمية.</p></div>
@@ -242,7 +242,7 @@ def landing(cc):
         <p class="note">مثال حسابي توضيحي؛ الأرقام ونِسب العمولة غير نهائية وقد تختلف.</p>
       </div>
       <div class="chat reveal">
-        <div class="who"><div class="avatar">👨🏻‍💼</div><div><b>مشرف Taptop {n}</b><small>متصل الآن</small></div></div>
+        <div class="who"><div class="avatar">👨🏻‍💼</div><div><b>مشرف Blink {n}</b><small>متصل الآن</small></div></div>
         <div class="bubble">دخلك يعتمد على عدد عمليات الشحن التي تنفّذها، ولا يوجد دخل ثابت.</div>
         <div class="bubble">في هذا المثال، عمليات بقيمة <em>{c["total"][0]} {cur}</em> شهريًا تعطيك حوالي <em>{c["total"][1]} {cur}</em>.</div>
         <a href="apply.html" class="btn block">أريد أن أصبح وكيلًا</a>
@@ -301,7 +301,7 @@ def landing(cc):
   <div class="wrap">
     <div>
       <div class="eyebrow">هل أنت مستعد؟</div>
-      <h2>ابدأ اليوم<br>كوكيل Taptop<br>في {n}</h2>
+      <h2>ابدأ اليوم<br>كوكيل Blink<br>في {n}</h2>
       <a href="apply.html" class="btn" style="font-size:18px">ابدأ الآن</a>
       <small>أجب عن ثلاثة أسئلة سريعة ثم تواصل معنا مباشرة.</small>
     </div>
@@ -311,13 +311,13 @@ def landing(cc):
 
 <footer>
   <div class="wrap">
-    <div class="top"><a href="./" class="logo"><img src="../assets/blink-logo.png" alt="">Tap<span>top</span></a><a href="../" class="country-pill"><img src="{FLAG.format(cc=cc)}" alt="">تغيير البلد</a></div>
+    <div class="top"><a href="./" class="logo"><img src="../assets/blink-logo.png" alt="">Blink</span></a><a href="../" class="country-pill"><img src="{FLAG.format(cc=cc)}" alt="">تغيير البلد</a></div>
     <div class="cols">
-      <div><h4>Taptop</h4><a href="#about">عن الفرصة</a><a href="#benefits">المزايا</a></div>
+      <div><h4>Blink</h4><a href="#about">عن الفرصة</a><a href="#benefits">المزايا</a></div>
       <div><h4>كيف تبدأ</h4><a href="#income">جدول الدخل</a><a href="apply.html">التقديم</a></div>
-      <div><h4>ملاحظة</h4><p>Taptop مشروع توضيحي. جميع الأرقام والأسماء والآراء في هذه الصفحة أمثلة.</p></div>
+      <div><h4>ملاحظة</h4><p>Blink مشروع توضيحي. جميع الأرقام والأسماء والآراء في هذه الصفحة أمثلة.</p></div>
     </div>
-    <p class="fineprint">© 2026 Taptop</p>
+    <p class="fineprint">© 2026 Blink</p>
   </div>
 </footer>
 
@@ -331,7 +331,7 @@ def landing(cc):
 # ---------------------------------------------------------------- questions page
 def apply_page(cc):
     n = COUNTRIES[cc]["name"]
-    return head(f"Taptop {n} — طلب الانضمام", "../") + f"""
+    return head(f"Blink {n} — طلب الانضمام", "../") + f"""
 <body data-country="{cc}">
 <style>
   .page{{max-width:1100px;margin:0 auto;padding:60px 24px;display:grid;grid-template-columns:340px 1fr;gap:60px;align-items:start}}
@@ -363,13 +363,13 @@ def apply_page(cc):
   @media (max-width:900px){{.page{{grid-template-columns:1fr;gap:24px;padding:30px 18px}}.side h1{{font-size:32px}}.steps{{flex-direction:row}}.qcard{{padding:24px}}}}
 </style>
 <nav><div class="wrap">
-  <a href="./" class="logo"><img src="../assets/blink-logo.png" alt="">Tap<span>top</span></a>
+  <a href="./" class="logo"><img src="../assets/blink-logo.png" alt="">Blink</span></a>
   <a href="./" class="country-pill"><img src="{FLAG.format(cc=cc)}" alt="">→ العودة</a>
 </div></nav>
 
 <main class="page">
   <aside class="side">
-    <div class="eyebrow">Taptop {n}</div>
+    <div class="eyebrow">Blink {n}</div>
     <h1>خطوتك الأولى<br>كوكيل شحن.</h1>
     <p class="muted">أجب عن ثلاثة أسئلة سريعة، ثم تواصل معنا مباشرة عبر تيليجرام أو واتساب.</p>
     <ul class="steps">
@@ -379,7 +379,7 @@ def apply_page(cc):
   </aside>
 
   <section class="qcard" style="padding-bottom:30px">
-    <div class="top"><span>طلب الانضمام إلى Taptop {n}</span><img src="{FLAG.format(cc=cc)}" alt="" style="width:34px;height:23px;border-radius:4px;object-fit:cover"></div>
+    <div class="top"><span>طلب الانضمام إلى Blink {n}</span><img src="{FLAG.format(cc=cc)}" alt="" style="width:34px;height:23px;border-radius:4px;object-fit:cover"></div>
     <div class="prog-label" id="progLabel">السؤال ١ من ٣</div>
     <div class="prog"><i class="on"></i><i></i><i></i></div>
 
@@ -396,7 +396,7 @@ def apply_page(cc):
 
     <div class="q" data-q="done"><div class="done-box"><div class="check">✓</div>
       <h3>رائع! أنت مؤهل للانضمام</h3>
-      <p class="muted">تواصل معنا الآن وسيساعدك فريق Taptop {n} على تفعيل حسابك.</p>
+      <p class="muted">تواصل معنا الآن وسيساعدك فريق Blink {n} على تفعيل حسابك.</p>
       <div class="contact-btns">
         <a class="c-tg" data-tg id="tgBtn">{TG_SVG}تيليجرام</a>
         <a class="c-wa" data-wa id="waBtn">{WA_SVG}واتساب</a>
@@ -434,7 +434,7 @@ def apply_page(cc):
       $('#actions').style.display='none'; side(2);
       document.querySelectorAll('.prog i').forEach(b => b.classList.add('on'));
       $('#progLabel').textContent='تم ✓';
-      const msg = 'مرحبًا، أريد الانضمام إلى Taptop {n} كوكيل شحن.\\nالعمر 18+: '+answers.age+'\\nهاتف ذكي: '+answers.phone+'\\nساعات العمل: '+answers.hours;
+      const msg = 'مرحبًا، أريد الانضمام إلى Blink {n} كوكيل شحن.\\nالعمر 18+: '+answers.age+'\\nهاتف ذكي: '+answers.phone+'\\nساعات العمل: '+answers.hours;
       const wa = $('#waBtn'); wa.href = wa.href + '?text=' + encodeURIComponent(msg);
     }} else {{ $('#next').style.display='none'; $('#prev').style.visibility='visible'; }}
   }}
