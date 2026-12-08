@@ -6,5 +6,6 @@ window.TAPTOP_CONTACTS = {
   sa: { telegram: "YOUR_TELEGRAM", whatsapp: "966500000000" },
   bh: { telegram: "YOUR_TELEGRAM", whatsapp: "97330000000" },
   ps: { telegram: "YOUR_TELEGRAM", whatsapp: "970590000000" },
-  ye: { telegram: "YOUR_TELEGRAM", whatsapp: "967770000000" }
+  ye: { telegram: "YOUR_TELEGRAM", whatsapp: "967770000000" },
+  jo: { telegram: "YOUR_TELEGRAM", whatsapp: "9627XXXXXXXX" }
 };
