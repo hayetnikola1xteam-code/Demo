@@ -12,54 +12,74 @@
 /* ===== try-it phone ===== */
 .sim{transition:transform .5s ease;cursor:pointer}
 .sim.live{transform:rotate(0) scale(1.04);cursor:auto}
-.sim-screen{position:relative;background:linear-gradient(180deg,#0d0e11,#1a1708)!important;color:#f3eee6;font-family:'Cairo',sans-serif;overflow:hidden}
+.sim-screen{position:relative;background:linear-gradient(180deg,#0d0e11,#1a1708)!important;color:#f3eee6;font-family:'Cairo',sans-serif;overflow:hidden;transition:background .3s}
 .sim-bar{display:flex;justify-content:space-between;font-size:10px;padding:10px 18px 0;direction:ltr;color:#ddd}
-.sim-view{display:none;position:absolute;inset:28px 0 22px;padding:10px 14px;flex-direction:column}
+.sim-view{display:none;position:absolute;inset:28px 0 22px;padding:8px 12px;flex-direction:column}
 .sim-view.show{display:flex;animation:simIn .3s ease}
 @keyframes simIn{from{opacity:0;transform:scale(.96)}}
+.sim-note{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:7px;color:#8b8274}
+/* phone home screen (dark) */
 .sim-apps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 6px;margin-top:22px}
 .sim-app{display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;color:#eee;font-family:inherit}
 .sim-app i{font-style:normal;font-size:22px;width:42px;height:42px;border-radius:12px;background:#22252c;display:grid;place-items:center}
 .sim-app small{font-size:8px}
-.sim-app.main img{width:42px;height:42px;border-radius:12px;background:#fff07a;object-fit:contain;padding:3px;box-shadow:0 0 0 0 rgba(255,212,0,.7);animation:simPulse 1.6s infinite}
 .sim-app.main{cursor:pointer}
-@keyframes simPulse{70%{box-shadow:0 0 0 10px rgba(255,212,0,0)}100%{box-shadow:0 0 0 0 rgba(255,212,0,0)}}
+.sim-app.main img{width:42px;height:42px;border-radius:12px;background:#fff07a;object-fit:contain;padding:3px;animation:simPulse 1.6s infinite}
+@keyframes simPulse{0%{box-shadow:0 0 0 0 rgba(255,212,0,.7)}70%{box-shadow:0 0 0 10px rgba(255,212,0,0)}100%{box-shadow:0 0 0 0 rgba(255,212,0,0)}}
 .sim-hint{margin-top:auto;margin-bottom:10px;text-align:center;font-size:11px;background:rgba(255,212,0,.15);border:1px solid rgba(255,212,0,.4);color:#fff07a;border-radius:12px;padding:6px}
-.sim-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:6px}
-.sim-back{background:none;border:0;color:#fff07a;font-size:16px;cursor:pointer;width:20px}
-.sim-bal{background:linear-gradient(135deg,#fff07a,#ffd400);color:#2a1d05;border-radius:12px;padding:6px 10px;margin-bottom:8px}
-.sim-bal small{font-size:8px;display:block}.sim-bal b{font-size:15px}
-.sim-lbl{font-size:9px;color:#b8b0a4;margin:2px 0}
-.sim-in{width:100%;background:#16181d;border:1px solid rgba(255,212,0,.35);border-radius:10px;color:#fff;padding:7px 10px;font-size:13px;font-family:inherit;outline:none;margin-bottom:6px;text-align:center}
-.sim-in:focus{border-color:#ffd400}
+
+/* ===== the Blink app (light wallet look) ===== */
+.sim-screen.light{background:#f1f2f6!important;color:#1f2230}
+.sim-screen.light .sim-bar{color:#1f2230}
+.sim-screen.light .sim-note{color:#9a9eab}
+.sim-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.sim-sq{position:relative;width:32px;height:32px;border-radius:10px;background:#fff;border:0;display:grid;place-items:center;font-size:15px;box-shadow:0 2px 8px rgba(30,35,60,.08);cursor:pointer}
+.sim-badge{position:absolute;top:-5px;left:-5px;min-width:15px;height:15px;border-radius:8px;background:#ef4444;color:#fff;font-style:normal;font-size:8px;font-weight:800;display:none;place-items:center;padding:0 3px}
+.sim-badge.on{display:grid}
+.sim-card{background:linear-gradient(135deg,#fcd96b,#f2b632 60%,#eaa51f);border-radius:16px;padding:10px 12px;color:#3a2a06;box-shadow:0 8px 18px rgba(234,165,31,.35)}
+.sim-card small{font-size:9px;opacity:.8}
+.sim-card b{display:block;font-size:21px;font-weight:900;line-height:1.3}
+.sim-prog{height:4px;border-radius:4px;background:rgba(58,42,6,.18);margin:6px 0;overflow:hidden;direction:ltr}
+.sim-prog i{display:block;height:100%;width:0;background:#2a1d05;border-radius:4px;transition:width .6s}
+.sim-card-foot{display:flex;justify-content:space-between;align-items:center;font-size:9px}
+.sim-pill{background:rgba(255,255,255,.45);border-radius:10px;padding:0 8px;font-weight:800}
+.sim-two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.sim-tile{background:#fff;border:0;border-radius:14px;padding:10px 4px;font-family:inherit;font-weight:800;font-size:12px;color:#1f2230;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;box-shadow:0 2px 8px rgba(30,35,60,.07);transition:.15s}
+.sim-tile i{font-style:normal;font-size:18px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:#fdf1cc;color:#b7860b}
+.sim-tile:active{transform:scale(.95)}
+.sim-sec{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px}
+.sim-sec b{font-size:13px}
+.sim-sec button{background:none;border:0;color:#b7860b;font-family:inherit;font-size:10px;cursor:pointer}
+.sim-list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:5px;scrollbar-width:none}
+.sim-row{display:flex;align-items:center;gap:7px;background:#fff;border-radius:11px;padding:5px 8px;box-shadow:0 1px 5px rgba(30,35,60,.06)}
+.sim-ic{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:11px;flex-shrink:0}
+.sim-ic.topup{background:#dcf3e4;color:#1f7a3f}.sim-ic.transfer{background:#fdf1cc;color:#9a6b00}
+.sim-rt{flex:1;line-height:1.25}.sim-rt b{display:block;font-size:10px}.sim-rt small{font-size:9px;color:#8a8f9c}
+.sim-ra{text-align:left;line-height:1.25}.sim-ra b{display:block;font-size:10px}.sim-ra small{font-size:8px;color:#1f7a3f;font-weight:700}
+.sim-empty{text-align:center;color:#9a9eab;font-size:10px;margin-top:14px}
+/* form / history / result (light) */
+.sim-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;margin-bottom:8px}
+.sim-back{width:28px;height:28px;border-radius:9px;background:#fff;border:0;color:#1f2230;font-size:14px;cursor:pointer;box-shadow:0 2px 8px rgba(30,35,60,.08)}
+.sim-head span{width:28px}
+.sim-lbl{font-size:9px;color:#6b7080;margin:2px 0}
+.sim-in{width:100%;background:#fff;border:1px solid #e3e5ec;border-radius:11px;color:#1f2230;padding:7px 10px;font-size:13px;font-family:inherit;outline:none;margin-bottom:6px;text-align:center}
+.sim-in:focus{border-color:#f2b632;box-shadow:0 0 0 3px rgba(242,182,50,.2)}
 .sim-chips{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin-bottom:6px}
-.sim-chips button{background:#22252c;border:1px solid #333;color:#eee;border-radius:9px;padding:4px;font-family:inherit;font-size:11px;cursor:pointer}
-.sim-chips button.on{background:rgba(255,212,0,.18);border-color:#ffd400;color:#fff07a}
-.sim-err{color:#ff6b6b;font-size:9px;min-height:13px;text-align:center}
-.sim-go{margin-top:auto;width:100%;border:0;border-radius:11px;padding:9px;font-family:inherit;font-weight:800;font-size:14px;color:#2a1d05;cursor:pointer;
-  background:linear-gradient(90deg,#fff07a,#ffd400);box-shadow:0 4px 0 #d62828}
-.sim-go:active{transform:translateY(2px);box-shadow:0 2px 0 #d62828}
+.sim-chips button{background:#fff;border:1px solid #e3e5ec;color:#1f2230;border-radius:10px;padding:4px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer}
+.sim-chips button.on{background:#fdf1cc;border-color:#f2b632;color:#7a5600}
+.sim-err{color:#dc2626;font-size:9px;min-height:13px;text-align:center}
+.sim-go{margin-top:auto;width:100%;border:0;border-radius:12px;padding:9px;font-family:inherit;font-weight:800;font-size:14px;color:#3a2a06;cursor:pointer;
+  background:linear-gradient(135deg,#fcd96b,#f2b632);box-shadow:0 6px 14px rgba(234,165,31,.35)}
+.sim-go:active{transform:translateY(2px)}
 .sim-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
-.sim-center p{font-size:11px;color:#ddd;line-height:1.7}.sim-center h4{font-size:15px;color:#fff07a}
-.sim-spin{width:40px;height:40px;border-radius:50%;border:4px solid #333;border-top-color:#ffd400;animation:simRot .8s linear infinite}
+.sim-center p{font-size:11px;color:#4b5060;line-height:1.7}.sim-center h4{font-size:15px;color:#1f2230}
+.sim-spin{width:40px;height:40px;border-radius:50%;border:4px solid #e3e5ec;border-top-color:#f2b632;animation:simRot .8s linear infinite}
 @keyframes simRot{to{transform:rotate(360deg)}}
-.sim-ok{width:56px;height:56px;border-radius:50%;background:linear-gradient(180deg,#fff07a,#ffd400);color:#2a1d05;display:grid;place-items:center;font-size:28px;font-weight:900;animation:simIn .4s}
-.sim-com{background:#e4f2dd;color:#3d6d2a;border-radius:20px;padding:2px 12px;font-size:11px;font-weight:700}
+.sim-ok{width:56px;height:56px;border-radius:50%;background:#dcf3e4;color:#1f7a3f;display:grid;place-items:center;font-size:28px;font-weight:900;animation:simIn .4s}
+.sim-com{background:#dcf3e4;color:#1f7a3f;border-radius:20px;padding:2px 12px;font-size:11px;font-weight:700}
 .sim-center .sim-go{margin-top:8px}
-.sim-link{font-size:10px;color:#fff07a;text-decoration:underline}
-.sim-bal.big{padding:12px;margin:6px 0 12px}.sim-bal.big b{font-size:20px}
-.sim-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.sim-tile{background:#16181d;border:1px solid rgba(255,212,0,.4);border-radius:14px;color:#fff07a;font-family:inherit;font-weight:800;font-size:13px;padding:12px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;transition:.2s}
-.sim-tile i{font-style:normal;font-size:22px}
-.sim-tile:hover{background:rgba(255,212,0,.12)}
-.sim-tile:active{transform:scale(.96)}
-.sim-tip{margin-top:auto;text-align:center;font-size:9px;color:#8b8274}
-.sim-list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
-.sim-row{display:flex;justify-content:space-between;align-items:center;background:#16181d;border:1px solid rgba(255,212,0,.2);border-radius:10px;padding:6px 9px;font-size:10px}
-.sim-row b{display:block;font-size:12px;color:#fff}.sim-row em{font-style:normal;color:#fff07a;font-weight:800}
-.sim-empty{text-align:center;color:#8b8274;font-size:11px;margin-top:30px}
-.sim-link-btn{background:none;border:0;color:#b8b0a4;font-family:inherit;font-size:11px;cursor:pointer;text-decoration:underline}
-.sim-note{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:7px;color:#8b8274}
+.sim-link-btn{background:none;border:0;color:#6b7080;font-family:inherit;font-size:11px;cursor:pointer;text-decoration:underline}
+.sim-link{font-size:10px;color:#b7860b;text-decoration:underline}
 </style>
 </head>
 <body data-country="ps">
@@ -108,49 +128,55 @@
             <div class="sim-hint">👆 اضغط على تطبيق Blink للتجربة</div>
           </div>
 
-          <!-- 2) app home: balance + two buttons -->
+          <!-- 2) app home: balance card, two buttons, history -->
           <div class="sim-view" data-v="app">
-            <div class="sim-head"><button class="sim-back" data-go="home">→</button><b>Blink</b><span></span></div>
-            <div class="sim-bal big"><small>رصيد حسابك (تجريبي)</small><b><span id="simBal">1,000</span> ₪</b></div>
-            <div class="sim-two">
-              <button class="sim-tile" data-go="form"><i>💸</i>تحويل</button>
-              <button class="sim-tile" id="simHistBtn"><i>🧾</i>عملياتي</button>
+            <div class="sim-top">
+              <span class="sim-sq">🔔<em class="sim-badge" id="simBadge"></em></span>
+              <button class="sim-sq" data-go="home" title="خروج">👤</button>
             </div>
-            <div class="sim-tip">اضغط «تحويل» لشحن رصيد لرقم زبون</div>
+            <div class="sim-card">
+              <small>رصيد حسابك (تجريبي)</small>
+              <b><span id="simBal">1,000</span> ₪</b>
+              <div class="sim-prog"><i id="simProg"></i></div>
+              <div class="sim-card-foot"><span>عمولات اليوم</span><span class="sim-pill">+<span id="simComTot">0</span> ₪</span></div>
+            </div>
+            <div class="sim-two">
+              <button class="sim-tile" data-mode="transfer"><i>⇄</i>تحويل</button>
+              <button class="sim-tile" data-mode="topup"><i>📱</i>شحن رصيد</button>
+            </div>
+            <div class="sim-sec"><b>السجل</b><button id="simAll">عرض الكل</button></div>
+            <div class="sim-list" id="simRecent"></div>
           </div>
 
-          <!-- 3) transfer form: phone number, then amount -->
+          <!-- 3) form: phone number, then amount -->
           <div class="sim-view" data-v="form">
-            <div class="sim-head"><button class="sim-back" data-go="app">→</button><b>تحويل رصيد</b><span></span></div>
+            <div class="sim-head"><button class="sim-back" data-go="app">→</button><b id="simFormTitle">شحن رصيد</b><span></span></div>
             <label class="sim-lbl">رقم هاتف الزبون</label>
             <input class="sim-in" id="simPhone" inputmode="numeric" maxlength="10" placeholder="05XXXXXXXX" dir="ltr">
             <label class="sim-lbl">المبلغ</label>
-            <div class="sim-chips">
-              <button data-a="10">10</button><button data-a="20">20</button>
-              <button data-a="50">50</button><button data-a="100">100</button>
-            </div>
+            <div class="sim-chips"><button data-a="10">10</button><button data-a="20">20</button><button data-a="50">50</button><button data-a="100">100</button></div>
             <input class="sim-in" id="simAmt" inputmode="numeric" placeholder="أو اكتب المبلغ" dir="ltr">
             <div class="sim-err" id="simErr"></div>
-            <button class="sim-go" id="simSend">تحويل</button>
+            <button class="sim-go" id="simSend">شحن</button>
           </div>
 
-          <!-- 4) history -->
+          <!-- 4) full history -->
           <div class="sim-view" data-v="hist">
-            <div class="sim-head"><button class="sim-back" data-go="app">→</button><b>عملياتي</b><span></span></div>
+            <div class="sim-head"><button class="sim-back" data-go="app">→</button><b>السجل</b><span></span></div>
             <div class="sim-list" id="simList"></div>
           </div>
 
           <!-- 5) sending -->
-          <div class="sim-view" data-v="wait"><div class="sim-center"><div class="sim-spin"></div><p>جارٍ التحويل…</p></div></div>
+          <div class="sim-view" data-v="wait"><div class="sim-center"><div class="sim-spin"></div><p>جارٍ تنفيذ العملية…</p></div></div>
 
           <!-- 6) done -->
           <div class="sim-view" data-v="done">
             <div class="sim-center">
               <div class="sim-ok">✓</div>
-              <h4>تم التحويل بنجاح</h4>
+              <h4 id="simDoneTitle">تمت العملية بنجاح</h4>
               <p><b id="simDoneAmt"></b> ₪<br>إلى <span id="simDoneTo" dir="ltr"></span></p>
               <div class="sim-com">عمولتك +<span id="simCom"></span> ₪</div>
-              <button class="sim-go" data-go="form">عملية جديدة</button>
+              <button class="sim-go" id="simAgain">عملية جديدة</button>
               <button class="sim-link-btn" data-go="app">الرئيسية</button>
               <a class="sim-link" href="apply.html">أعجبتك؟ كن وكيلًا ←</a>
             </div>
@@ -319,21 +345,43 @@
 /* ===== try-it phone: demo only, nothing is sent anywhere ===== */
 (function(){
   const sim=document.getElementById('sim'); if(!sim) return;
+  const scr=sim.querySelector('.sim-screen');
   const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US');
-  let bal=1000, amt=0, hist=[];
-  function go(v){ sim.querySelectorAll('.sim-view').forEach(x=>x.classList.toggle('show',x.dataset.v===v)); }
-  function showHist(){
-    $('simList').innerHTML = hist.length ? hist.map(h =>
-      '<div class="sim-row"><div><b>'+fmt(h.amt)+' ₪</b><span dir="ltr">'+h.ph+'</span> · '+h.time+'</div><em>+'+fmt(h.com)+'</em></div>'
-    ).join('') : '<p class="sim-empty">لا توجد عمليات بعد</p>';
-    go('hist');
+  const CUR='₪', GOAL=30;          // currency, daily commission goal (for the bar)
+  let bal=1000, amt=0, mode='topup', hist=[], comTot=0;
+  const NAMES={topup:'شحن رصيد', transfer:'تحويل'};
+
+  function go(v){
+    sim.querySelectorAll('.sim-view').forEach(x=>x.classList.toggle('show',x.dataset.v===v));
+    scr.classList.toggle('light', v!=='home');
   }
-  $('simHistBtn').onclick=showHist;
+  function row(h){
+    return '<div class="sim-row"><span class="sim-ic '+h.mode+'">'+(h.mode==='topup'?'✓':'⇄')+'</span>'+
+      '<div class="sim-rt"><b>'+NAMES[h.mode]+'</b><small dir="ltr">'+h.ph+'</small></div>'+
+      '<div class="sim-ra"><b>'+fmt(h.amt)+' '+CUR+'</b><small>+'+fmt(h.com)+' · '+h.time+'</small></div></div>';
+  }
+  function render(){
+    const empty='<p class="sim-empty">لا توجد عمليات بعد</p>';
+    $('simRecent').innerHTML = hist.length ? hist.slice(0,3).map(row).join('') : empty;
+    $('simList').innerHTML   = hist.length ? hist.map(row).join('') : empty;
+    $('simBal').textContent=fmt(bal); $('simComTot').textContent=fmt(comTot);
+    $('simProg').style.width=Math.min(100, comTot/GOAL*100)+'%';
+    const bd=$('simBadge'); bd.textContent=hist.length; bd.classList.toggle('on',hist.length>0);
+  }
+  function openForm(m){
+    mode=m; $('simFormTitle').textContent=NAMES[m]; $('simSend').textContent=(m==='topup'?'شحن':'تحويل');
+    $('simErr').textContent=''; go('form'); setTimeout(()=>$('simPhone').focus(),300);
+  }
+
   const t=new Date(); $('simClock').textContent=t.getHours()+':'+String(t.getMinutes()).padStart(2,'0');
+  render();
   sim.addEventListener('click',()=>sim.classList.add('live'));
   $('simOpen').onclick=()=>{ sim.classList.add('live'); go('app'); };
-  sim.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{ $('simErr').textContent=''; go(b.dataset.go); if(b.dataset.go==='form') setTimeout(()=>$('simPhone').focus(),300); });
-  $('simPhone').oninput=e=>{$('simErr').textContent='';e.target.value=e.target.value.replace(/\D/g,'').slice(0,10);};
+  sim.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+  sim.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>openForm(b.dataset.mode));
+  $('simAll').onclick=()=>go('hist');
+  $('simAgain').onclick=()=>openForm(mode);
+  $('simPhone').oninput=e=>{ $('simErr').textContent=''; e.target.value=e.target.value.replace(/\D/g,'').slice(0,10); };
   $('simAmt').oninput=e=>{ e.target.value=e.target.value.replace(/\D/g,''); amt=+e.target.value||0;
     sim.querySelectorAll('.sim-chips button').forEach(c=>c.classList.toggle('on',+c.dataset.a===amt)); };
   sim.querySelectorAll('.sim-chips button').forEach(c=>c.onclick=()=>{ amt=+c.dataset.a; $('simAmt').value=amt;
@@ -341,14 +389,19 @@
   $('simSend').onclick=()=>{
     const ph=$('simPhone').value, err=$('simErr');
     if(!/^05\d{8}$/.test(ph)) return err.textContent='اكتب رقمًا فلسطينيًا من 10 أرقام يبدأ بـ 05';
-    if(amt<5) return err.textContent='أقل مبلغ للشحن 5 ₪';
+    if(amt<5) return err.textContent='أقل مبلغ 5 '+CUR;
     if(amt>bal) return err.textContent='المبلغ أكبر من رصيد حسابك';
     err.textContent=''; go('wait');
-    setTimeout(()=>{ const com=Math.round(amt*3)/100; const n=new Date();
-      hist.unshift({ph:ph, amt:amt, com:com, time:n.getHours()+':'+String(n.getMinutes()).padStart(2,'0')}); bal=bal-amt+com; $('simBal').textContent=fmt(bal);
+    setTimeout(()=>{
+      const com=Math.round(amt*3)/100;            // ← your commission: 3% of the amount
+      bal=bal-amt+com; comTot=Math.round((comTot+com)*100)/100;
+      const n=new Date();
+      hist.unshift({mode:mode, ph:ph, amt:amt, com:com, time:n.getHours()+':'+String(n.getMinutes()).padStart(2,'0')});
+      $('simDoneTitle').textContent=(mode==='topup'?'تم الشحن بنجاح':'تم التحويل بنجاح');
       $('simDoneAmt').textContent=fmt(amt); $('simDoneTo').textContent=ph; $('simCom').textContent=fmt(com);
       $('simPhone').value=''; $('simAmt').value=''; amt=0; sim.querySelectorAll('.sim-chips button').forEach(x=>x.classList.remove('on'));
-      go('done'); },1400);
+      render(); go('done');
+    },1400);
   };
 })();
 </script>
